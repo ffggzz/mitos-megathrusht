@@ -21,12 +21,27 @@ export default function Builder() {
   const [items, setItems] = useState<Item[]>(templates[0].items);
   const [sel, setSel] = useState("welcome");
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }));
+  const [ready, setReady] = useState(false);
+  const [status, setStatus] = useState("Memuat draft…");
   useEffect(() => {
     try {
-      const saved = sessionStorage.getItem("template");
-      if (saved) setItems(parseTemplate(saved));
-    } catch { /* pakai template bawaan */ }
+      const saved = localStorage.getItem("draft");
+      if (saved) setItems(saved === "[]" ? [] : parseTemplate(saved));
+      setReady(true);
+    } catch {
+      // Jangan menimpa draft yang gagal dibaca.
+      setStatus("Draft tersimpan tidak bisa dibaca. Perubahan sekarang tidak disimpan.");
+    }
   }, []);
+  useEffect(() => {
+    if (!ready) return;
+    try {
+      localStorage.setItem("draft", JSON.stringify(items));
+      setStatus("Draft tersimpan di browser ini.");
+    } catch {
+      setStatus("Gagal menyimpan. Ekspor JSON agar perubahan tidak hilang.");
+    }
+  }, [items, ready]);
   const cats = items.filter(i => i.type === "category");
   const kids = (id: string) => items.filter(i => i.parent === id);
   const cur = items.find(i => i.id === sel);
@@ -67,7 +82,7 @@ export default function Builder() {
   return (
     <div>
       <h1 className="text-2xl font-bold">Visual Builder</h1>
-      <p className="text-gold text-sm mb-3">Draft saja: belum terkirim ke Discord dan hilang jika halaman dimuat ulang.</p>
+      <p className="text-gold text-sm mb-3">{status} Belum terkirim ke Discord.</p>
       <div className="grid lg:grid-cols-[180px_1fr_280px] gap-3 items-start">
         <div className="card grid gap-2">
           <button className="btn" onClick={() => add("category")}>Tambah kategori</button>

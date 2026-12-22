@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Item, parseTemplate, templates } from "@/lib/template";
 
@@ -10,20 +10,36 @@ export default function Templates() {
   const [msg, setMsg] = useState("");
   const cur = list[sel];
 
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("imports") ?? "[]");
+      setList([...templates, ...saved.map((t: { name: string; items: Item[] }) => ({ name: String(t.name), items: parseTemplate(JSON.stringify(t.items)) }))]);
+    } catch {
+      setMsg("Template impor yang tersimpan tidak bisa dibaca.");
+    }
+  }, []);
+
   async function importFile(file?: File) {
     if (!file) return;
     try {
       const items: Item[] = parseTemplate(await file.text());
       setSel(list.length);
-      setList([...list, { name: file.name.replace(/\.json$/i, ""), items }]);
-      setMsg("Template berhasil diimpor.");
+      const next = [...list, { name: file.name.replace(/\.json$/i, ""), items }];
+      setList(next);
+      try {
+        localStorage.setItem("imports", JSON.stringify(next.slice(templates.length)));
+        setMsg("Template diimpor dan disimpan.");
+      } catch {
+        setMsg("Template diimpor, tetapi gagal disimpan di browser.");
+      }
     } catch (e) {
       setMsg(e instanceof SyntaxError ? "File bukan JSON yang valid." : (e as Error).message);
     }
   }
   function use() {
+    if (!confirm("Ganti draft di Visual Builder dengan template ini?")) return;
     try {
-      sessionStorage.setItem("template", JSON.stringify(cur.items));
+      localStorage.setItem("draft", JSON.stringify(cur.items));
       router.push("/builder");
     } catch {
       setMsg("Browser memblokir penyimpanan, template tidak bisa dibuka.");
@@ -36,7 +52,7 @@ export default function Templates() {
       <label className="block">Impor template (JSON)
         <input type="file" accept=".json" className="field" onChange={e => { importFile(e.target.files?.[0]); e.target.value = ""; }} />
       </label>
-      <p role="status" className="text-gold text-sm">{msg || "Template impor hilang jika halaman dimuat ulang."}</p>
+      <p role="status" className="text-gold text-sm">{msg || "Template impor disimpan di browser ini."}</p>
       <div className="grid md:grid-cols-[240px_1fr] gap-3 items-start">
         <div className="card grid gap-2">
           {list.map((t, i) => <button key={i} onClick={() => setSel(i)} aria-pressed={i === sel}
