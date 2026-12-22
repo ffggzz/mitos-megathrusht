@@ -1,6 +1,6 @@
 import "./globals.css";
 import Link from "next/link";
-import { LayoutDashboard, Blocks } from "lucide-react";
+import { LayoutDashboard, Blocks, Library } from "lucide-react";
 
 export const metadata = { title: "Discord Server Architect · Mitos Megathrusht" };
 
@@ -12,6 +12,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <nav className="flex md:flex-col gap-1">
           <Link className="flex gap-2 p-2 rounded-lg hover:bg-ocean" href="/"><LayoutDashboard size={20}/>Dashboard</Link>
           <Link className="flex gap-2 p-2 rounded-lg hover:bg-ocean" href="/builder"><Blocks size={20}/>Visual Builder</Link>
+          <Link className="flex gap-2 p-2 rounded-lg hover:bg-ocean" href="/templates"><Library size={20}/>Template</Link>
         </nav>
       </aside>
       <main className="flex-1 min-w-0 p-4 md:p-6">{children}</main>

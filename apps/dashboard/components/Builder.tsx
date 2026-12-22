@@ -1,24 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Item, parseTemplate, templates } from "@/lib/template";
 import { DndContext, DragEndEvent, PointerSensor, KeyboardSensor, closestCenter, useSensor, useSensors } from "@dnd-kit/core";
 import { SortableContext, arrayMove, useSortable, sortableKeyboardCoordinates, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-
-type Item = { id: string; name: string; type: "category" | "text" | "voice"; parent?: string; desc: string; hidden: boolean; readOnly: boolean };
-
-const seed: Record<string, string[]> = {
-  "THE GATEWAY": ["welcome", "rules", "announcements", "server-updates"],
-  "KINGDOM HALL": ["general-chat", "introductions", "media-gallery", "community-chat"],
-  "ADVENTURER'S GUILD": ["looking-for-party", "quests", "community-events", "achievements"],
-  "MYTHICAL REALM": ["survival-chat", "exploration", "building-showcase", "minecraft-help"],
-  "POKÉMON SERIES": ["pokemon-chat", "pokemon-trading", "pokemon-battles", "pokemon-showcase"],
-  "COMMUNITY HUB": ["gaming-chat", "recommendations", "voice-lounge", "music-lounge"],
-  "STAFF SANCTUARY": ["staff-chat", "moderation-logs", "reports", "staff-announcements"],
-};
-const initial: Item[] = Object.entries(seed).flatMap(([c, list]) => [
-  { id: c, name: c, type: "category" as const, desc: "", hidden: c === "STAFF SANCTUARY", readOnly: false },
-  ...list.map(n => ({ id: n, name: n, type: n.endsWith("lounge") ? "voice" as const : "text" as const, parent: c, desc: "", hidden: c === "STAFF SANCTUARY", readOnly: c === "THE GATEWAY" })),
-]);
 
 function Row({ item, active, onSelect }: { item: Item; active: boolean; onSelect: () => void }) {
   const s = useSortable({ id: item.id });
@@ -33,9 +18,15 @@ function Row({ item, active, onSelect }: { item: Item; active: boolean; onSelect
 }
 
 export default function Builder() {
-  const [items, setItems] = useState(initial);
+  const [items, setItems] = useState<Item[]>(templates[0].items);
   const [sel, setSel] = useState("welcome");
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }));
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem("template");
+      if (saved) setItems(parseTemplate(saved));
+    } catch { /* pakai template bawaan */ }
+  }, []);
   const cats = items.filter(i => i.type === "category");
   const kids = (id: string) => items.filter(i => i.parent === id);
   const cur = items.find(i => i.id === sel);
