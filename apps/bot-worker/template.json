@@ -1,0 +1,336 @@
+[
+  {
+    "id": "THE GATEWAY",
+    "name": "THE GATEWAY",
+    "type": "category",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "THE GATEWAY/welcome",
+    "name": "welcome",
+    "type": "text",
+    "parent": "THE GATEWAY",
+    "desc": "",
+    "hidden": false,
+    "readOnly": true
+  },
+  {
+    "id": "THE GATEWAY/rules",
+    "name": "rules",
+    "type": "text",
+    "parent": "THE GATEWAY",
+    "desc": "",
+    "hidden": false,
+    "readOnly": true
+  },
+  {
+    "id": "THE GATEWAY/announcements",
+    "name": "announcements",
+    "type": "text",
+    "parent": "THE GATEWAY",
+    "desc": "",
+    "hidden": false,
+    "readOnly": true
+  },
+  {
+    "id": "THE GATEWAY/server-updates",
+    "name": "server-updates",
+    "type": "text",
+    "parent": "THE GATEWAY",
+    "desc": "",
+    "hidden": false,
+    "readOnly": true
+  },
+  {
+    "id": "KINGDOM HALL",
+    "name": "KINGDOM HALL",
+    "type": "category",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "KINGDOM HALL/general-chat",
+    "name": "general-chat",
+    "type": "text",
+    "parent": "KINGDOM HALL",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "KINGDOM HALL/introductions",
+    "name": "introductions",
+    "type": "text",
+    "parent": "KINGDOM HALL",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "KINGDOM HALL/media-gallery",
+    "name": "media-gallery",
+    "type": "text",
+    "parent": "KINGDOM HALL",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "KINGDOM HALL/community-chat",
+    "name": "community-chat",
+    "type": "text",
+    "parent": "KINGDOM HALL",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "ADVENTURER'S GUILD",
+    "name": "ADVENTURER'S GUILD",
+    "type": "category",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "ADVENTURER'S GUILD/looking-for-party",
+    "name": "looking-for-party",
+    "type": "text",
+    "parent": "ADVENTURER'S GUILD",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "ADVENTURER'S GUILD/quests",
+    "name": "quests",
+    "type": "text",
+    "parent": "ADVENTURER'S GUILD",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "ADVENTURER'S GUILD/community-events",
+    "name": "community-events",
+    "type": "text",
+    "parent": "ADVENTURER'S GUILD",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "ADVENTURER'S GUILD/achievements",
+    "name": "achievements",
+    "type": "text",
+    "parent": "ADVENTURER'S GUILD",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "MYTHICAL REALM",
+    "name": "MYTHICAL REALM",
+    "type": "category",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "MYTHICAL REALM/survival-chat",
+    "name": "survival-chat",
+    "type": "text",
+    "parent": "MYTHICAL REALM",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "MYTHICAL REALM/exploration",
+    "name": "exploration",
+    "type": "text",
+    "parent": "MYTHICAL REALM",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "MYTHICAL REALM/building-showcase",
+    "name": "building-showcase",
+    "type": "text",
+    "parent": "MYTHICAL REALM",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "MYTHICAL REALM/minecraft-help",
+    "name": "minecraft-help",
+    "type": "text",
+    "parent": "MYTHICAL REALM",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "POKÉMON SERIES",
+    "name": "POKÉMON SERIES",
+    "type": "category",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "POKÉMON SERIES/pokemon-chat",
+    "name": "pokemon-chat",
+    "type": "text",
+    "parent": "POKÉMON SERIES",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "POKÉMON SERIES/pokemon-trading",
+    "name": "pokemon-trading",
+    "type": "text",
+    "parent": "POKÉMON SERIES",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "POKÉMON SERIES/pokemon-battles",
+    "name": "pokemon-battles",
+    "type": "text",
+    "parent": "POKÉMON SERIES",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "POKÉMON SERIES/pokemon-showcase",
+    "name": "pokemon-showcase",
+    "type": "text",
+    "parent": "POKÉMON SERIES",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "COMMUNITY HUB",
+    "name": "COMMUNITY HUB",
+    "type": "category",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "COMMUNITY HUB/gaming-chat",
+    "name": "gaming-chat",
+    "type": "text",
+    "parent": "COMMUNITY HUB",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "COMMUNITY HUB/recommendations",
+    "name": "recommendations",
+    "type": "text",
+    "parent": "COMMUNITY HUB",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "COMMUNITY HUB/voice-lounge",
+    "name": "voice-lounge",
+    "type": "voice",
+    "parent": "COMMUNITY HUB",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "COMMUNITY HUB/music-lounge",
+    "name": "music-lounge",
+    "type": "voice",
+    "parent": "COMMUNITY HUB",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "STAFF SANCTUARY",
+    "name": "STAFF SANCTUARY",
+    "type": "category",
+    "desc": "",
+    "hidden": true,
+    "readOnly": false
+  },
+  {
+    "id": "STAFF SANCTUARY/staff-chat",
+    "name": "staff-chat",
+    "type": "text",
+    "parent": "STAFF SANCTUARY",
+    "desc": "",
+    "hidden": true,
+    "readOnly": false
+  },
+  {
+    "id": "STAFF SANCTUARY/moderation-logs",
+    "name": "moderation-logs",
+    "type": "text",
+    "parent": "STAFF SANCTUARY",
+    "desc": "",
+    "hidden": true,
+    "readOnly": false
+  },
+  {
+    "id": "STAFF SANCTUARY/reports",
+    "name": "reports",
+    "type": "text",
+    "parent": "STAFF SANCTUARY",
+    "desc": "",
+    "hidden": true,
+    "readOnly": false
+  },
+  {
+    "id": "STAFF SANCTUARY/staff-announcements",
+    "name": "staff-announcements",
+    "type": "text",
+    "parent": "STAFF SANCTUARY",
+    "desc": "",
+    "hidden": true,
+    "readOnly": false
+  },
+  {
+    "id": "a43ce18b-ca0b-411f-8587-ca82ab069bdb",
+    "type": "category",
+    "name": "KATEGORI BARU",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "cb06f3f3-c1bc-4b6d-897a-6a566e1a6daa",
+    "type": "text",
+    "parent": "a43ce18b-ca0b-411f-8587-ca82ab069bdb",
+    "name": "channel-baru",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  },
+  {
+    "id": "e8c1ef5d-efd1-45c2-914a-3d3c1d9f0991",
+    "type": "voice",
+    "parent": "a43ce18b-ca0b-411f-8587-ca82ab069bdb",
+    "name": "channel-baru",
+    "desc": "",
+    "hidden": false,
+    "readOnly": false
+  }
+]
