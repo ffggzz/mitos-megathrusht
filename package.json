@@ -1,0 +1,1 @@
+{"name":"mitos-megathrusht","private":true,"scripts":{"dev":"pnpm --filter dashboard dev","build":"pnpm --filter dashboard build"}}
