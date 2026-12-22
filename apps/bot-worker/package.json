@@ -1,1 +1,1 @@
-{"name":"bot-worker","private":true,"type":"module","scripts":{"deploy":"node --env-file=.env deploy.js"},"dependencies":{"discord.js":"^14.16.0"}}
+{"name":"bot-worker","private":true,"type":"module","scripts":{"deploy":"node --env-file=.env deploy.js","extras":"node --env-file=.env extras.js"},"dependencies":{"discord.js":"^14.16.0"}}
