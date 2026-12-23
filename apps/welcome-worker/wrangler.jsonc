@@ -1,0 +1,8 @@
+{
+  "name": "mitos-welcome",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public" },
+  "triggers": { "crons": ["* * * * *"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "mitos-welcome", "database_id": "65e8e57d-50cc-479f-8e5d-a8d0b0c16e9c"}]
+}
